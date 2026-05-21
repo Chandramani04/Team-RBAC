@@ -18,37 +18,30 @@ export async function verifyPassword(password: string, hashPassword: string) {
   return res;
 }
 
-export function generateToken(userdId: string) {
-  const id: string = userdId;
-  const token = jwt.sign({ id }, secret, {
+export function generateToken(userId: string) {
+  const token = jwt.sign({ userId }, secret, {
     expiresIn: "7d",
   });
   return token;
 }
 
-/* 
-takes a token in string format and returns a object with key userId and value as string.
-it throws an error if the token is invalid or expired.
-*/
-
 export function verifyToken(token: string): { userId: string } {
-  const payload = jwt.verify(token, secret) as { userId: string };
-  // we did object type assertion to the payload to ensure that the payload is an object with key userId and value as string.
-  if (!payload.userId) {
+  const decode = jwt.verify(token, secret) as { userId: string };
+  if (!decode.userId) {
     throw new Error("Invalid token");
   }
-  return payload;
+  return decode;
 }
 
 export async function getCurrentUser() {
   try {
-    const Cookies = await cookies();
-    const token = Cookies.get("token")?.value;
+    const cookieStore = await cookies();
+    const token = cookieStore.get("token")?.value;
     if (!token) return null;
-    const payload = verifyToken(token);
+    const decode = verifyToken(token);
     const dbUser = await prisma.user.findUnique({
       where: {
-        id: payload.userId,
+        id: decode.userId,
       },
       include: {
         team: true,
@@ -63,8 +56,6 @@ export async function getCurrentUser() {
     return null;
   }
 }
-
-
 
 export function isValidRole(role: string) {
   const roleArr = Object.values(Role);
