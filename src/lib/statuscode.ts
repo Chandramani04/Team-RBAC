@@ -12,16 +12,16 @@ export function status400(message: string) {
   );
 }
 
-export function status401(message:string){
-    return NextResponse.json(
-      {
-        success: false,
-        message: message,
-      },
-      {
-        status: 401, // invalid credentials 
-      },
-    );
+export function status401(message: string) {
+  return NextResponse.json(
+    {
+      success: false,
+      message: message,
+    },
+    {
+      status: 401, // invalid credentials
+    },
+  );
 }
 
 export function status403(message: string) {
@@ -31,7 +31,18 @@ export function status403(message: string) {
       message: message,
     },
     {
-      status: 403, // valid credentials but Access denied 
+      status: 403, // valid credentials but Access denied
+    },
+  );
+}
+export function status404(message: string) {
+  return NextResponse.json(
+    {
+      success: false,
+      message: message,
+    },
+    {
+      status: 404, // resource doesn't exists
     },
   );
 }

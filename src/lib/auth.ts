@@ -76,4 +76,7 @@ export function checkUserPermission(inputRole: string, actualRole: Role) {
     [Role.ADMIN]: 3,
   };
   return roleHierarchy[actualRole] >= roleHierarchy[inputRole as Role];
+  // admin can access user role , but user can't access admin role 
+  // similarly manager can access user role , but user can't access manager role
+
 }

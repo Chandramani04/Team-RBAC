@@ -4,12 +4,11 @@ import { status400, status401, status500 } from "@/lib/statuscode";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
-
 export async function GET() {
   try {
     const user = await getCurrentUser();
     if (!user) {
-      return status401("invalid token");
+      return status401("invalid token , please login first ");
     }
     return NextResponse.json(
       {
